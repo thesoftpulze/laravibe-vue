@@ -64,10 +64,10 @@ php artisan boost:install
 
 Pick your agents, keep guidelines, skills and the MCP server enabled, and select **thesoftpulze/laravibe-standards** when prompted for third-party packages. This writes `boost.json` and, depending on your agents, `CLAUDE.md`, `AGENTS.md`, `.mcp.json`, `opencode.json` and the skills folders (`.claude/skills`, `.agents/skills`). All of them are gitignored.
 
-- **Committed:** `.ai/guidelines` (auth, frontend, settings, support, toasts). Boost combines them with its Laravel, Inertia, Vue, Tailwind, Pest and Wayfinder guidelines and the action, DTO, enum and resource guidelines from laravibe-standards.
+- **Committed:** path-scoped rules in `.ai/rules` (auth, backend, frontend, settings, support, toasts, laravibe-standards) and `config/boost.php`. The generated `CLAUDE.md`/`AGENTS.md` stay small: agents read `.ai/rules/index.md` and load only the rules whose globs match the files they touch. Boost writes its own path-scoped guidelines to `.ai/rules/boost`.
 - **MCP server:** `php artisan boost:mcp` gives agents documentation search, the database schema, read-only queries, browser logs and the last error. Restart your agent after installing so it picks the server up.
-- **Keeping it current:** run `php artisan boost:update` after updating packages or pulling changes to `.ai/guidelines`.
-- **Adding your own:** put guidelines in `.ai/guidelines/*.md` and skills in `.ai/skills/`, then run `boost:update`. To record your app's own conventions in `.ai/rules`, ask your agent to run the `infer-conventions` skill.
+- **Keeping it current:** run `php artisan boost:update` after updating packages or pulling changes to `.ai/rules` or `config/boost.php`.
+- **Adding your own:** add a rule file to `.ai/rules` with a `paths` glob list in its frontmatter, then run `php artisan boost:index-rules`. Put skills in `.ai/skills/` and run `boost:update`. To infer conventions from the code, ask your agent to run the `infer-conventions` skill.
 
 ## Conventions
 
